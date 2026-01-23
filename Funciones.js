@@ -1,36 +1,36 @@
 //Funciones
 "use strict";
-// function imp(dato){
-//     //cuerpo de la funcion
-//     console.log("Hola desde la función");
-//     return toString(dato).length;
-//     //return
-// }
-// let msg="Hola desde la función"
-// let t;
-// t=imp(msg);
-// console.log(t);
+function imp(dato){
+    //cuerpo de la funcion
+    console.log("Hola desde la función");
+    return toString(dato).length;
+    //return
+}
+let msg="Hola desde la función"
+let t;
+t=imp(msg);
+console.log(t);
 
-// function modulo(parametros){
-//     parametros[0]=35;
-//     argumentos[0]=1;
-//     return;
-// }
-// let argumentos=[25,78];
-// console.log(argumentos[0]);
-// console.log(modulo(argumentos));
-// console.log(argumentos[0]);
+function modulo(parametros){
+    parametros[0]=35;
+    argumentos[0]=1;
+    return;
+}
+let argumentos=[25,78];
+console.log(argumentos[0]);
+console.log(modulo(argumentos));
+console.log(argumentos[0]);
 
-// function cLetra(cadena){
-//     for(let i=0; i<cadena.length;i++){
-//         console.log(cadena[i]);
-//         if(cadena[i]=='o'){
-//             cadena='H0la';
-//         }
-//     }
-//     cadena[1]=0;
-//     console.log(cadena);
-// }
+function cLetra(cadena){
+    for(let i=0; i<cadena.length;i++){
+        console.log(cadena[i]);
+        if(cadena[i]=='o'){
+            cadena='H0la';
+        }
+    }
+    cadena[1]=0;
+    console.log(cadena);
+}
 
 // //funciones recursivas
 // /*
@@ -40,86 +40,86 @@
 //     }
 // */
 
-// function fRecursiva(n){
-//     console.log(n);
-//     n==1?null:fRecursiva(n-1);
-// }
+function fRecursiva(n){
+    console.log(n);
+    n==1?null:fRecursiva(n-1);
+}
 
-// fRecursiva(3);
+fRecursiva(3);
 
-// let persona={
-//     nombre:'Edgar',
-//     apellido:'Cortes',
-//     edad:21,
-//     idioma:'es',
-//     email:'prueba@gmail.com',
-//     get nCompleto(){
-//         return this.nombre+' '+this.apellido;
-//     },
-//     get lang(){
-//         return this.idioma.toUpperCase;
-//     },
-//     set slang(lang){
-//         this.idioma=lang.toUpperCase;
-//     },
-//     set snombre(nombre){
-//         this.nombre=nombre;
-//     }
-// }
+let persona={
+    nombre:'Edgar',
+    apellido:'Cortes',
+    edad:21,
+    idioma:'es',
+    email:'prueba@gmail.com',
+    get nCompleto(){
+        return this.nombre+' '+this.apellido;
+    },
+    get lang(){
+        return this.idioma.toUpperCase;
+    },
+    set slang(lang){
+        this.idioma=lang.toUpperCase;
+    },
+    set snombre(nombre){
+        this.nombre=nombre;
+    }
+}
 
-// console.log(persona);
-// console.log(persona.nCompleto);
-// persona.tel='12345678910';
-// console.log(persona);
-// delete persona.tel;
-// console.log(persona);
-// persona.snombre='dsa';
-// console.log(persona.nombre);
-// console.log(persona.lang);
-// persona.slang='en';
-// console.log(persona.lang);
+console.log(persona);
+console.log(persona.nCompleto);
+persona.tel='12345678910';
+console.log(persona);
+delete persona.tel;
+console.log(persona);
+persona.snombre='dsa';
+console.log(persona.nombre);
+console.log(persona.lang);
+persona.slang='en';
+console.log(persona.lang);
 
-// let persona2=new Object();
-// persona2.nombre='Edgar';
-// persona2.apellido='Cortes';
-// persona2.dir='Conocida';
-// persona2.tel='12345678910';
-// persona2.nCompleto=function(){
-//     return this.nombre+' '+this.apellido;
-// }
+let persona2=new Object();
+persona2.nombre='Edgar';
+persona2.apellido='Cortes';
+persona2.dir='Conocida';
+persona2.tel='12345678910';
+persona2.nCompleto=function(){
+    return this.nombre+' '+this.apellido;
+}
 
-// console.log(persona2);
-// console.log(persona2.nCompleto());
-// console.log(persona2['tel']);
+console.log(persona2);
+console.log(persona2.nCompleto());
+console.log(persona2['tel']);
 
-// //for in
-// for(let propiedad in persona2){
-//     console.log(propiedad+': '+persona2[propiedad]);
+//for in
+for(let propiedad in persona2){
+    console.log(propiedad+': '+persona2[propiedad]);
 
-// }
+}
 
-// //otras formas de presentar informacion
-// let personaArray=Object.values(persona);
-// console.log(personaArray);
+//otras formas de presentar informacion
+let personaArray=Object.values(persona);
+console.log(personaArray);
 
-// let personaString=JSON.stringify(persona);
-// console.log(personaString);
+let personaString=JSON.stringify(persona);
+console.log(personaString);
 
-// persona.nombre='Edgar Cortes';
-// console.log(persona.nombre);
+persona.nombre='Edgar Cortes';
+console.log(persona.nombre);
 
-// //Constructor
-// function Persona(nombre,apellido,email,parentezco) {
-//     this.nombre = nombre;
-//     this.apellido = apellido;
-//     this.email =email;
-//     this.parentezco=parentezco;
-// }
+//Constructor
+function Persona(nombre,apellido,email,parentezco) {
+    this.nombre = nombre;
+    this.apellido = apellido;
+    this.email =email;
+    this.parentezco=parentezco;
+}
 
-// let padre= new Persona('Edgar','Cortes','a@gmail.com','Padre');
-// let madre= new Persona('Maria','Gamez','a@gmail.com','Madre');
-// console.log(padre);
-// console.log(madre);
+let padreConstructor= new Persona('Edgar','Cortes','a@gmail.com','Padre');
+let madreConstructor= new Persona('Maria','Gamez','a@gmail.com','Madre');
+console.log(padreConstructor);
+console.log(madreConstructor);
 
 //Arreglo con objeto, atributos nombre, apellido, email,parentezco|mostrar
 /* 
@@ -127,14 +127,14 @@
     nombre:''......
 */
 
-// let arre=[padre,madre];
+let arre=[padreConstructor,madreConstructor];
 
-// for(let pe in arre){
-//     console.log('Posicion:'+pe);
-//     for(let valor in arre[pe]){
-//         console.log(valor+': '+arre[pe][valor]);
-//     }
-// }
+for(let pe in arre){
+    console.log('Posicion:'+pe);
+    for(let valor in arre[pe]){
+        console.log(valor+': '+arre[pe][valor]);
+    }
+}
 
 function Computadora(procesador, memoria, tipo, marca, categoria) {
   this.procesador = procesador;
