@@ -183,6 +183,7 @@ console.log(persona1.nCompleto.call(persona2, "ISC", "31323131"));
 console.log(persona1.nCompleto.apply(persona2, ["ISC", "31323131"]));
 let arreglo = ["ISC", "31323131"];
 console.log(persona1.nCompleto.apply(persona2, arreglo));
+console.log(persona1.nCompleto());
 
 //Clases
 class Persona {
@@ -195,6 +196,12 @@ class Persona {
   }
   set nom(nombre) {
     this.nombre = nombre;
+  }
+  nCompleto(){
+    return `El nombre es ${this.nombre} ${this.apellido}`;
+  }
+  toString(){
+    return this.nCompleto();
   }
 }
 
@@ -244,15 +251,55 @@ let padre = new Familia("Sergio", "Cortes", "q@gmail.com", "Padre"),
   madre = new Familia("Lorena", "Resendiz", "q@gmail.com", "Madre"),
   hermano = new Familia("Eduardo", "Cortes", "q@gmail.com", "Hermano"),
   hermana = new Familia("Erandi", "Cortes", "q@gmail.com", "Hermano");
-let familia = [padre,madre,hermano,hermana];
+let familia = [padre, madre, hermano, hermana];
 
 console.log(familia[1].nom);
-familia[1].nom='LORE';
+familia[1].nom = "LORE";
 
-
-for(let pe in familia){
-     console.log('Posicion:'+pe);
-     for(let valor in familia[pe]){
-         console.log(valor+': '+familia[pe][valor]);
-     }
+for (let pe in familia) {
+  console.log("Posicion:" + pe);
+  for (let valor in familia[pe]) {
+    console.log(valor + ": " + familia[pe][valor]);
+  }
 }
+
+class Empleado extends Persona {
+  constructor(nombre, apellido, tarjeta, departamento) {
+    super(nombre, apellido);
+    this._tarjeta = tarjeta;
+    this._departamento = departamento;
+  }
+  get tarjeta() {
+    return this._tarjeta;
+  }
+  set tarjeta(tarjeta) {
+    this._tarjeta = tarjeta;
+  }
+  get departamento() {
+    return this._departamento;
+  }
+  set departamento(departamento) {
+    this._departamento = departamento;
+  }
+  nCompleto() {
+    return `${super.nCompleto()} datos laborales: Tarjeta: ${this._tarjeta} Departamento: ${this._departamento}`;
+  }
+}
+
+/* 
+Herencia
+*/
+
+let empleado1 = new Empleado(
+  "Edgar",
+  "Cortes",
+  "544",
+  "Sistemas y computación",
+);
+
+console.log(empleado1);
+console.log(empleado1.nCompleto());
+console.log(persona3.toString());
+console.log(empleado1.toString());
+
+
